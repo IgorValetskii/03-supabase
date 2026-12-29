@@ -1,7 +1,7 @@
-import { TELEGRAM_TOKEN, WEBHOOK_SECRET } from "../botConfig.ts";
+import { config } from "../config.ts";
 
 export const telegramApiClient = {
-    baseUrl: `https://api.telegram.org/bot${TELEGRAM_TOKEN}`,
+    baseUrl: `https://api.telegram.org/bot${config.telegramBotToken}`,
 
     async sendMessage(chatId: number, text: string): Promise<void> {
         const response = await fetch(
@@ -22,7 +22,7 @@ export const telegramApiClient = {
         const response = await fetch(`${this.baseUrl}/setWebhook`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ url: webhookUrl, secret_token: WEBHOOK_SECRET }),
+            body: JSON.stringify({ url: webhookUrl, secret_token: config.webhookSecret }),
         });
         const data = await response.json();
         if (!data.ok) {

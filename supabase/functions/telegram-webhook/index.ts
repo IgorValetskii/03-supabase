@@ -1,7 +1,7 @@
 // Setup type definitions for built-in Supabase Runtime APIs
 import "jsr:@supabase/functions-js@^2/edge-runtime.d.ts";
 import { withSupabase } from "jsr:@supabase/server@^1";
-import { WEBHOOK_SECRET } from "../../src/botConfig.ts";
+import { config } from "../../src/config.ts";
 
 import { routeMessage, type TelegramUpdate } from "../../src/presentation/telegramWebhookRoutes.ts";
 
@@ -12,7 +12,7 @@ export default {
         if (req.method !== "POST") {
             return Response.json({ message: "Method Not Allowed" }, { status: 405 });
         }
-        if (req.headers.get("X-Telegram-Bot-Api-Secret-Token") !== WEBHOOK_SECRET) {
+        if (req.headers.get("X-Telegram-Bot-Api-Secret-Token") !== config.webhookSecret) {
             return Response.json({ message: "Unauthorized" }, { status: 401 });
         }
 

@@ -1,4 +1,4 @@
-import { getWeatherApiKey } from "../botConfig.ts";
+import { config } from "../config.ts";
 
 export interface CurrentWeather {
     name: string;
@@ -23,7 +23,7 @@ function isValidLocalTime(value: unknown): value is string {
 export const weatherApiClient = {
     async getCurrentWeather(city: string): Promise<CurrentWeather | null> {
         const url = new URL("https://api.weatherapi.com/v1/current.json");
-        url.search = new URLSearchParams({ key: getWeatherApiKey(), q: city, lang: "ru" }).toString();
+        url.search = new URLSearchParams({ key: config.weatherApiKey, q: city, lang: "ru" }).toString();
 
         const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
         if (!response.ok) {
