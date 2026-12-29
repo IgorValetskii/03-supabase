@@ -10,7 +10,7 @@ if (!/^[A-Za-z0-9_-]{1,256}$/.test(webhookSecret)) {
 }
 
 export const config = {
-    telegramBotToken: required("TELEGRAM_BOT_TOKEN"),
+    telegramBotToken: Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim() || required("TELEGRAM_TOKEN"),
     webhookSecret,
 
     get weatherApiKey(): string {
